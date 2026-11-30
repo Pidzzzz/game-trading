@@ -218,7 +218,7 @@
       <!-- Left: Brand Identity & 4 Mode Switchers -->
       <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-goldtint border border-goldborder flex items-center justify-center shrink-0">
+          <div id="brand-mark" class="w-9 h-9 rounded-xl bg-goldtint border border-goldborder flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
               <polyline points="17 6 23 6 23 12"></polyline>
@@ -249,6 +249,9 @@
           <button id="mode-tab-sultan" onclick="switchAppMode('sultan')" class="btn-tactile px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold border border-transparent text-txtsecondary hover:text-txtprimary flex items-center gap-1.5 whitespace-nowrap">
             <span>Brankas &amp; Sultan</span>
             <span id="header-sultan-rank-pill" class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-bulltint text-bull border border-bullborder">#15</span>
+          </button>
+          <button id="mode-tab-admin" onclick="switchAppMode('admin')" class="hidden btn-tactile px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold border border-transparent text-gold hover:text-txtprimary whitespace-nowrap">
+            Admin
           </button>
         </div>
       </div>
@@ -984,6 +987,117 @@
     </div>
   </section>
 
+  <!-- =====================================================================
+       ADMIN MODE (PRIVATE BUILD)
+       ===================================================================== -->
+  <section id="view-admin" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-5 pb-24 lg:pb-10 flex-col gap-4">
+
+    <div class="bg-surface border border-goldborder rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-goldtint border border-goldborder text-gold font-mono text-[11px] font-bold uppercase tracking-wider mb-1.5">
+          <span>ADMIN &bull; DIAGNOSTIK PASAR</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-txtprimary">Sinyal Arah, TP &amp; SL Otomatis</h1>
+        <p class="text-xs text-txtsecondary mt-0.5">Panel internal. Bias engine diketahui sistem untuk aset simulasi; untuk crypto live murni heuristik teknikal.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div class="bg-obsidian border border-borderline rounded-xl px-3 py-2 text-right">
+          <span class="text-[10px] font-mono uppercase text-txtmuted block">Feed</span>
+          <span id="admin-feed" class="font-mono font-extrabold text-xs text-gold">-</span>
+        </div>
+        <div class="bg-obsidian border border-borderline rounded-xl px-3 py-2 text-right">
+          <span class="text-[10px] font-mono uppercase text-txtmuted block">Posisi</span>
+          <span id="admin-pos" class="font-mono font-extrabold text-xs text-txtprimary">0</span>
+        </div>
+        <div class="bg-obsidian border border-borderline rounded-xl px-3 py-2 text-right">
+          <span class="text-[10px] font-mono uppercase text-txtmuted block">Net Worth</span>
+          <span id="admin-networth" class="font-mono font-extrabold text-xs text-gold">$5.00</span>
+        </div>
+        <button id="btn-admin-logout" type="button" class="btn-tactile px-3 py-2 rounded-xl bg-elevated border border-borderstrong text-xs font-extrabold text-txtsecondary hover:text-txtprimary">Keluar Admin</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div class="bg-surface border border-borderstrong rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase text-gold">Sinyal Aset Aktif</span>
+              <h2 id="admin-active-ticker" class="text-base font-extrabold text-txtprimary">BTC/USDT</h2>
+            </div>
+            <span id="admin-signal-dir" class="px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold">WAIT</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-mono tabular-nums">
+            <div class="bg-obsidian border border-borderline rounded-xl p-2.5">
+              <span class="text-txtmuted block text-[9px] uppercase">Skor Bias</span>
+              <span id="admin-signal-score" class="font-extrabold text-txtprimary">0</span>
+            </div>
+            <div class="bg-obsidian border border-borderline rounded-xl p-2.5">
+              <span class="text-txtmuted block text-[9px] uppercase">ATR(14)</span>
+              <span id="admin-atr" class="font-extrabold text-txtprimary">-</span>
+            </div>
+            <div class="bg-obsidian border border-borderline rounded-xl p-2.5 col-span-2">
+              <span class="text-txtmuted block text-[9px] uppercase">Bias Engine</span>
+              <span id="admin-bias-source" class="font-extrabold text-gold">-</span>
+            </div>
+            <div class="bg-obsidian border border-borderline rounded-xl p-2.5">
+              <span class="text-txtmuted block text-[9px] uppercase">Momentum 5C</span>
+              <span id="admin-momentum" class="font-extrabold text-txtprimary">-</span>
+            </div>
+            <div class="bg-obsidian border border-borderline rounded-xl p-2.5">
+              <span class="text-txtmuted block text-[9px] uppercase">RSI(14)</span>
+              <span id="admin-rsi" class="font-extrabold text-gold">-</span>
+            </div>
+          </div>
+
+          <div class="bg-obsidian border border-borderline rounded-xl p-3 flex flex-col gap-1.5 text-[11px] font-mono tabular-nums">
+            <div class="flex justify-between"><span class="text-txtmuted">Entry</span><span id="admin-entry" class="text-txtprimary font-bold">-</span></div>
+            <div class="flex justify-between"><span class="text-txtmuted">Take Profit</span><span id="admin-tp" class="text-bull font-bold">-</span></div>
+            <div class="flex justify-between"><span class="text-txtmuted">Stop Loss</span><span id="admin-sl" class="text-bear font-bold">-</span></div>
+          </div>
+
+          <button id="admin-apply" type="button" onclick="applyActiveAdminSignal()" class="btn-tactile w-full py-2.5 rounded-xl bg-gold text-obsidian font-extrabold text-xs">
+            Isi Ticket dengan Sinyal Ini
+          </button>
+          <p class="text-[10px] text-txtmuted leading-snug">TP/SL dihitung dari ATR agar jaraknya proporsional terhadap volatilitas, bukan angka tebakan.</p>
+        </div>
+
+        <div class="bg-surface border border-borderline rounded-2xl p-4 text-[11px] text-txtsecondary leading-relaxed">
+          <strong class="text-gold">Catatan kejujuran:</strong> untuk aset simulasi (US/IDX dan crypto saat fallback), panel membaca drift rumor yang memang aktif di engine sehingga arahnya benar-benar diketahui. Saat feed crypto live, tidak ada drift internal &mdash; angka di sini hanya EMA/RSI/ATR, bukan jaminan arah.
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-surface border border-borderline rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-borderline">
+          <div>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-gold">Pemindai 10 Aset</span>
+            <h2 class="text-base font-extrabold text-txtprimary">Sinyal, TP &amp; SL per Instrumen</h2>
+          </div>
+          <span class="text-[10px] font-mono text-txtmuted">refresh 1 dtk</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-[11px] font-mono tabular-nums">
+            <thead>
+              <tr class="text-txtmuted text-[9px] uppercase tracking-wider border-b border-borderline">
+                <th class="text-left py-1.5 pr-2 font-bold">Aset</th>
+                <th class="text-left py-1.5 pr-2 font-bold">Sinyal</th>
+                <th class="text-right py-1.5 pr-2 font-bold">Skor</th>
+                <th class="text-right py-1.5 pr-2 font-bold">RSI</th>
+                <th class="text-right py-1.5 pr-2 font-bold">ATR</th>
+                <th class="text-right py-1.5 pr-2 font-bold">TP</th>
+                <th class="text-right py-1.5 pr-2 font-bold">SL</th>
+                <th class="text-right py-1.5 font-bold">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PWA INSTALL BANNER (DESIGN 9.7) -->
   <div id="pwa-install-banner" class="hidden fixed bottom-20 lg:bottom-4 left-1/2 -translate-x-1/2 z-40 bg-elevated border border-borderstrong rounded-xl px-3 py-2 items-center gap-2 shadow-xl">
     <span class="text-[11px] font-bold text-txtprimary whitespace-nowrap">Pasang di layar utama</span>
@@ -1094,6 +1208,20 @@
         <button id="btn-confirm-reset" class="btn-tactile py-2.5 rounded-xl bg-bear text-white text-xs font-extrabold">
           Ya, Reset $5.00
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL (hanya terbuka lewat 5 tap logo atau #admin) -->
+  <div id="modal-admin-login" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-surface border border-goldborder rounded-2xl max-w-xs w-full p-5 flex flex-col gap-3">
+      <span class="px-2.5 py-1 rounded-lg bg-goldtint border border-goldborder font-mono text-[10px] font-extrabold text-gold text-center">AKSES ADMIN</span>
+      <h2 class="text-base font-extrabold text-txtprimary text-center">Masukkan PIN</h2>
+      <input id="input-admin-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" class="w-full bg-obsidian border border-borderline focus:border-gold rounded-xl px-3 py-2 font-mono font-bold text-center text-lg tracking-[0.3em] text-txtprimary outline-none" />
+      <p id="admin-pin-error" class="hidden text-[11px] font-semibold text-bear text-center">PIN salah. Coba lagi.</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btn-admin-cancel" type="button" class="btn-tactile py-2.5 rounded-xl bg-elevated border border-borderstrong text-xs font-extrabold text-txtprimary">Batal</button>
+        <button id="btn-admin-login" type="button" class="btn-tactile py-2.5 rounded-xl bg-gold text-obsidian text-xs font-extrabold">Masuk</button>
       </div>
     </div>
   </div>
@@ -3185,12 +3313,14 @@
     // 9. MODE SWITCHING, ASSET SELECTION & TUTORIAL QUICK-PRACTICE
     // =========================================================================
     function switchAppMode(mode) {
+      if (mode === 'admin' && !adminUnlocked) return;
       market.appMode = mode;
 
       const terminalEl = document.getElementById('app-view-terminal');
       const lifestyleEl = document.getElementById('view-lifestyle');
       const tutorialEl = document.getElementById('view-tutorial');
       const sultanEl = document.getElementById('view-sultan');
+      const adminEl = document.getElementById('view-admin');
 
       if (terminalEl) terminalEl.classList.toggle('hidden', mode !== 'terminal');
       if (lifestyleEl) {
@@ -3205,16 +3335,25 @@
         sultanEl.classList.toggle('hidden', mode !== 'sultan');
         if (mode === 'sultan') sultanEl.classList.add('flex');
       }
+      if (adminEl) {
+        adminEl.classList.toggle('hidden', mode !== 'admin');
+        if (mode === 'admin') adminEl.classList.add('flex');
+      }
 
       const tabMap = {
         terminal: document.getElementById('mode-tab-terminal'),
         lifestyle: document.getElementById('mode-tab-lifestyle'),
         tutorial: document.getElementById('mode-tab-tutorial'),
         sultan: document.getElementById('mode-tab-sultan'),
+        admin: document.getElementById('mode-tab-admin'),
       };
 
       Object.entries(tabMap).forEach(([key, btn]) => {
         if (!btn) return;
+        if (key === 'admin' && !adminUnlocked) {
+          btn.className = 'hidden';
+          return;
+        }
         const active = key === mode;
         btn.className = active
           ? 'btn-tactile px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold bg-elevated border border-borderstrong text-txtprimary flex items-center gap-1.5 whitespace-nowrap'
@@ -3227,6 +3366,8 @@
         renderLifestyleView();
       } else if (mode === 'sultan') {
         renderSultanView();
+      } else if (mode === 'admin') {
+        renderAdminView();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3925,6 +4066,24 @@
         if (market.appMode === 'terminal') renderChart();
       });
 
+      let adminTapCount = 0;
+      let adminTapTimer = null;
+      document.getElementById('brand-mark')?.addEventListener('click', () => {
+        adminTapCount += 1;
+        clearTimeout(adminTapTimer);
+        adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1200);
+        if (adminTapCount >= 5) {
+          adminTapCount = 0;
+          openAdminLogin();
+        }
+      });
+      document.getElementById('btn-admin-login')?.addEventListener('click', () => { submitAdminLogin(); });
+      document.getElementById('btn-admin-cancel')?.addEventListener('click', closeAdminLogin);
+      document.getElementById('input-admin-pin')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitAdminLogin();
+      });
+      document.getElementById('btn-admin-logout')?.addEventListener('click', lockAdmin);
+
       document.getElementById('btn-pwa-install')?.addEventListener('click', async () => {
         if (!deferredInstallPrompt) return;
         deferredInstallPrompt.prompt();
@@ -3941,6 +4100,266 @@
         banner.classList.add('hidden');
         try { localStorage.setItem('jtr_install_dismissed', '1'); } catch (e) {}
       });
+    }
+
+    // =========================================================================
+    // 14. ADMIN MODE (tersembunyi dari user biasa)
+    // =========================================================================
+    // PIN tidak disimpan sebagai teks, hanya hash SHA-256-nya.
+    // Ganti PIN: node -e "console.log(require('crypto').createHash('sha256').update('PIN_BARU').digest('hex'))"
+    // lalu tempel hasilnya ke ADMIN_PIN_SHA256.
+    const ADMIN_PIN_SHA256 = 'c1f330d0aff31c1c87403f1e4347bcc21aff7c179908723535f2b31723702525';
+    let adminUnlocked = false;
+
+    async function sha256Hex(text) {
+      if (!window.crypto || !crypto.subtle) throw new Error('webcrypto-unavailable');
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function openAdminLogin() {
+      const modal = document.getElementById('modal-admin-login');
+      const input = document.getElementById('input-admin-pin');
+      if (!modal) return;
+      document.getElementById('admin-pin-error')?.classList.add('hidden');
+      if (input) input.value = '';
+      modal.classList.remove('hidden');
+      input?.focus();
+    }
+
+    function closeAdminLogin() {
+      document.getElementById('modal-admin-login')?.classList.add('hidden');
+    }
+
+    function unlockAdmin(silent = false) {
+      adminUnlocked = true;
+      try { sessionStorage.setItem('jtr_admin', '1'); } catch (e) {}
+      document.getElementById('mode-tab-admin')?.classList.remove('hidden');
+      closeAdminLogin();
+      if (!silent) {
+        switchAppMode('admin');
+        showToast('Admin Mode Aktif', 'Panel sinyal & diagnostik pasar terbuka. Tekan Keluar Admin untuk menutup.', 'gold');
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      try { sessionStorage.removeItem('jtr_admin'); } catch (e) {}
+      document.getElementById('mode-tab-admin')?.classList.add('hidden');
+      switchAppMode('terminal');
+      showToast('Admin Mode Ditutup', 'Panel admin disembunyikan dari tampilan.', 'neutral');
+    }
+
+    async function submitAdminLogin() {
+      const input = document.getElementById('input-admin-pin');
+      const error = document.getElementById('admin-pin-error');
+      const value = (input?.value || '').trim();
+
+      let ok = false;
+      try {
+        ok = value.length > 0 && (await sha256Hex(value)) === ADMIN_PIN_SHA256;
+      } catch (e) {
+        showToast('Butuh HTTPS', 'PIN admin hanya bisa dicek lewat HTTPS atau localhost (Web Crypto).', 'bear');
+        return;
+      }
+
+      if (ok) {
+        unlockAdmin();
+        return;
+      }
+      error?.classList.remove('hidden');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function computeAtrPercent(assetId, period = 14) {
+      const candles = market.candles[assetId] || [];
+      if (candles.length < period + 1) return 0;
+      const slice = candles.slice(-(period + 1));
+      let sum = 0;
+      for (let i = 1; i < slice.length; i++) {
+        const cur = slice[i];
+        const prev = slice[i - 1];
+        sum += Math.max(
+          cur.high - cur.low,
+          Math.abs(cur.high - prev.close),
+          Math.abs(cur.low - prev.close)
+        );
+      }
+      const price = market.prices[assetId]?.last || 1;
+      return ((sum / period) / price) * 100;
+    }
+
+    function computeAdminSignal(assetId) {
+      const cfg = getAssetConfig(assetId);
+      const price = market.prices[assetId]?.last || cfg.seedPrice;
+      const candles = market.candles[assetId] || [];
+      const n = candles.length;
+      const ema9 = computeEMA(candles, 9);
+      const ema21 = computeEMA(candles, 21);
+      const rsiSeries = computeRSI(candles, 14);
+
+      const emaSpread = n ? ((ema9[n - 1] - ema21[n - 1]) / price) * 100 : 0;
+      const momPct = n > 5 ? ((price - candles[n - 6].close) / candles[n - 6].close) * 100 : 0;
+      const rsiVal = Number.isFinite(rsiSeries[n - 1]) ? rsiSeries[n - 1] : 50;
+      const atrPct = computeAtrPercent(assetId);
+
+      const cat = market.catalysts[assetId];
+      const catActive = Boolean(cat && Date.now() < cat.expiresAt);
+      const biasPct = catActive ? cat.drift * 100 : 0;
+      const catLeft = catActive ? Math.max(0, Math.ceil((cat.expiresAt - Date.now()) / 1000)) : 0;
+
+      const trendScore = Math.max(-30, Math.min(30, emaSpread * 80));
+      const momScore = Math.max(-20, Math.min(20, momPct * 10));
+      const rsiScore = rsiVal >= 70 ? -12 : rsiVal <= 30 ? 12 : (rsiVal - 50) * 0.2;
+      const technicalScore = trendScore + momScore + rsiScore;
+
+      // Saat rumor aktif, arah mengikuti drift engine yang memang diketahui sistem;
+      // teknikal hanya menjadi penyeimbang kecil. Tanpa rumor, murni heuristik teknikal.
+      const rawScore = catActive
+        ? Math.sign(cat.drift) * Math.min(65, 30 + Math.abs(cat.drift) * 12000) + technicalScore * 0.25
+        : technicalScore;
+      const score = Math.round(Math.max(-100, Math.min(100, rawScore)));
+
+      const dir = score >= 12 ? 'UP' : score <= -12 ? 'DOWN' : 'WAIT';
+      const side = dir === 'UP' ? 'LONG' : dir === 'DOWN' ? 'SHORT' : null;
+
+      const slDistPct = Math.max(0.12, atrPct * 1.1);
+      const tpDistPct = Math.max(0.2, atrPct * 1.8);
+      const tick = Math.pow(10, -cfg.decimals);
+      const roundTick = (value) => Number((Math.round(value / tick) * tick).toFixed(cfg.decimals));
+      const entryTick = roundTick(price);
+      let tp = roundTick(side === 'SHORT' ? price * (1 - tpDistPct / 100) : price * (1 + tpDistPct / 100));
+      let sl = roundTick(side === 'SHORT' ? price * (1 + slDistPct / 100) : price * (1 - slDistPct / 100));
+
+      // Jarak minimal satu tick agar aset murah (mis. GOTO) tidak menghasilkan TP/SL identik.
+      if (side === 'SHORT') {
+        if (tp >= entryTick) tp = roundTick(entryTick - tick);
+        if (sl <= entryTick) sl = roundTick(entryTick + tick);
+      } else {
+        if (tp <= entryTick) tp = roundTick(entryTick + tick);
+        if (sl >= entryTick) sl = roundTick(entryTick - tick);
+      }
+
+      return {
+        assetId,
+        cfg,
+        price,
+        dir,
+        side,
+        score,
+        emaSpread,
+        momPct,
+        rsiVal,
+        atrPct,
+        biasPct,
+        catActive,
+        catLeft,
+        tp,
+        sl,
+        live: cfg.source === 'LIVE_CRYPTO' && market.cryptoFeedMode === 'BYBIT_LIVE',
+      };
+    }
+
+    function signalBadgeClass(dir) {
+      if (dir === 'UP') return 'bg-bulltint border border-bullborder text-bull';
+      if (dir === 'DOWN') return 'bg-beartint border border-bearborder text-bear';
+      return 'bg-elevated border border-borderstrong text-txtsecondary';
+    }
+
+    function renderAdminView() {
+      if (!adminUnlocked) return;
+
+      const active = market.activeAsset;
+      const sig = computeAdminSignal(active);
+      const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+
+      setText('admin-feed', market.cryptoFeedMode === 'BYBIT_LIVE' ? 'LIVE WS BYBIT' : 'SIMULASI 24/7');
+      setText('admin-pos', String(account.positions.length));
+      setText('admin-networth', formatUSD(getPlayerTotalNetWorth()));
+      setText('admin-active-ticker', sig.cfg.ticker);
+
+      const dirEl = document.getElementById('admin-signal-dir');
+      if (dirEl) {
+        dirEl.textContent = sig.dir === 'UP' ? 'NAIK / UP' : sig.dir === 'DOWN' ? 'TURUN / DOWN' : 'TUNGGU / WAIT';
+        dirEl.className = `px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold ${signalBadgeClass(sig.dir)}`;
+      }
+
+      setText('admin-signal-score', `${sig.score > 0 ? '+' : ''}${sig.score}`);
+      setText('admin-atr', `${sig.atrPct.toFixed(2)}%`);
+      setText('admin-bias-source', sig.catActive
+        ? `RUMOR AKTIF ${sig.catLeft}s (${sig.biasPct > 0 ? '+' : ''}${sig.biasPct.toFixed(3)}%/tick)`
+        : (sig.live ? 'LIVE: tidak ada drift internal' : 'Tidak ada rumor aktif'));
+      setText('admin-momentum', `${sig.momPct >= 0 ? '+' : ''}${sig.momPct.toFixed(2)}%`);
+      setText('admin-rsi', `${sig.rsiVal.toFixed(1)} (${sig.rsiVal >= 70 ? 'OB' : sig.rsiVal <= 30 ? 'OS' : 'NEUTRAL'})`);
+      setText('admin-entry', formatPrice(active, sig.price));
+      setText('admin-tp', sig.side ? formatPrice(active, sig.tp) : '-');
+      setText('admin-sl', sig.side ? formatPrice(active, sig.sl) : '-');
+
+      const applyBtn = document.getElementById('admin-apply');
+      if (applyBtn) {
+        applyBtn.disabled = !sig.side;
+        applyBtn.className = sig.side
+          ? 'btn-tactile w-full py-2.5 rounded-xl bg-gold text-obsidian font-extrabold text-xs'
+          : 'btn-tactile w-full py-2.5 rounded-xl bg-surface border border-borderline text-txtmuted font-extrabold text-xs cursor-not-allowed';
+      }
+
+      const body = document.getElementById('admin-table-body');
+      if (!body) return;
+      body.innerHTML = ASSETS.map(cfg => {
+        const s = computeAdminSignal(cfg.id);
+        const scoreClass = s.score > 0 ? 'text-bull' : s.score < 0 ? 'text-bear' : 'text-txtmuted';
+        const rsiClass = s.rsiVal >= 70 ? 'text-bear' : s.rsiVal <= 30 ? 'text-bull' : 'text-gold';
+        return `
+          <tr class="border-b border-borderline/60 ${cfg.id === active ? 'bg-elevated/40' : ''}">
+            <td class="py-1.5 pr-2 font-bold text-txtprimary whitespace-nowrap">${cfg.ticker}</td>
+            <td class="py-1.5 pr-2"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${signalBadgeClass(s.dir)}">${s.dir}</span></td>
+            <td class="py-1.5 pr-2 text-right ${scoreClass}">${s.score > 0 ? '+' : ''}${s.score}</td>
+            <td class="py-1.5 pr-2 text-right ${rsiClass}">${s.rsiVal.toFixed(0)}</td>
+            <td class="py-1.5 pr-2 text-right text-txtsecondary">${s.atrPct.toFixed(2)}%</td>
+            <td class="py-1.5 pr-2 text-right text-bull whitespace-nowrap">${s.side ? formatRawPrice(cfg.id, s.tp) : '-'}</td>
+            <td class="py-1.5 pr-2 text-right text-bear whitespace-nowrap">${s.side ? formatRawPrice(cfg.id, s.sl) : '-'}</td>
+            <td class="py-1.5 text-right">
+              <button type="button" onclick="applyAdminSignal('${cfg.id}')" ${s.side ? '' : 'disabled'} class="btn-tactile px-2 py-1 rounded-lg text-[10px] font-extrabold ${
+                s.side ? 'bg-elevated border border-borderstrong text-txtprimary' : 'bg-surface border border-borderline text-txtmuted cursor-not-allowed'
+              }">Isi</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function applyAdminSignal(assetId) {
+      const sig = computeAdminSignal(assetId);
+      if (!sig.side) {
+        showToast('Sinyal Masih WAIT', 'Belum ada bias arah yang cukup kuat. Tunggu momentum atau rumor berikutnya.', 'neutral');
+        return;
+      }
+
+      switchAppMode('terminal');
+      await selectAsset(assetId);
+      if (sig.side === 'SHORT') document.getElementById('side-btn-short')?.click();
+      else document.getElementById('side-btn-long')?.click();
+
+      const decimals = getAssetConfig(assetId).decimals;
+      document.getElementById('input-tp').value = sig.tp.toFixed(decimals);
+      document.getElementById('input-sl').value = sig.sl.toFixed(decimals);
+      updateTicketLabels();
+
+      showToast(
+        `Sinyal ${sig.side} ${sig.cfg.ticker}`,
+        `TP ${formatPrice(assetId, sig.tp)} • SL ${formatPrice(assetId, sig.sl)} (ATR ${sig.atrPct.toFixed(2)}%) sudah diisi ke ticket.`,
+        sig.side === 'LONG' ? 'bull' : 'bear'
+      );
+    }
+
+    function applyActiveAdminSignal() {
+      return applyAdminSignal(market.activeAsset);
     }
 
     let deferredInstallPrompt = null;
@@ -3975,6 +4394,10 @@
 
     (async function initApp() {
       loadState();
+      try {
+        if (sessionStorage.getItem('jtr_admin') === '1') unlockAdmin(true);
+      } catch (e) {}
+      if (location.hash === '#admin') openAdminLogin();
       const nameInput = document.getElementById('input-char-name');
       if (nameInput) nameInput.value = account.charName || 'Trader Pemula';
 
@@ -3997,6 +4420,7 @@
         simulateMarketStep();
         processJobAndEnergyTick();
         processVaultAndRivalsTick(tickCounter);
+        if (market.appMode === 'admin') renderAdminView();
       }, 1000);
 
       const scheduleAutoRumor = () => {
@@ -4024,6 +4448,8 @@
     window.fillVaultHalf = fillVaultHalf;
     window.fillVaultAllProfit = fillVaultAllProfit;
     window.fillVaultFullWithdraw = fillVaultFullWithdraw;
+    window.applyAdminSignal = applyAdminSignal;
+    window.applyActiveAdminSignal = applyActiveAdminSignal;
   </script>
 </body>
 </html>
