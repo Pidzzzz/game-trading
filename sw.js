@@ -1,4 +1,4 @@
-const CACHE = 'jtr-v1';
+const CACHE = 'jtr-v2';
 const SHELL = [
   './',
   './index.html',
