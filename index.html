@@ -331,15 +331,16 @@
       <aside class="lg:col-span-2 bg-surface border border-borderline rounded-2xl p-3 flex flex-col gap-2.5">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-txtmuted">Watchlist Pasar</span>
-          <span class="text-[10px] font-mono text-bull">10 ASET</span>
+          <span id="watchlist-count" class="text-[10px] font-mono text-bull">10 ASET</span>
         </div>
 
         <!-- Market Category Tabs -->
-        <div class="grid grid-cols-4 gap-1 bg-obsidian border border-borderline rounded-lg p-1">
+        <div class="grid grid-cols-5 gap-1 bg-obsidian border border-borderline rounded-lg p-1">
           <button data-cat="ALL" class="cat-tab-btn btn-tactile px-1.5 py-1 rounded-md text-[10px] font-bold bg-elevated text-txtprimary border border-borderstrong">Semua</button>
           <button data-cat="CRYPTO" class="cat-tab-btn btn-tactile px-1.5 py-1 rounded-md text-[10px] font-bold text-txtsecondary hover:text-txtprimary border border-transparent">Crypto</button>
           <button data-cat="US_STOCK" class="cat-tab-btn btn-tactile px-1.5 py-1 rounded-md text-[10px] font-bold text-txtsecondary hover:text-txtprimary border border-transparent">US</button>
           <button data-cat="IDX_STOCK" class="cat-tab-btn btn-tactile px-1.5 py-1 rounded-md text-[10px] font-bold text-txtsecondary hover:text-txtprimary border border-transparent">Indo</button>
+          <button data-cat="MEME" class="cat-tab-btn btn-tactile px-1.5 py-1 rounded-md text-[10px] font-bold text-txtsecondary hover:text-txtprimary border border-transparent">Meme</button>
         </div>
 
         <!-- Watchlist Items Container -->
@@ -449,6 +450,9 @@
             <span>RSI(14): <strong id="hud-rsi" class="text-gold font-semibold">50.0</strong></span>
             <span class="ml-auto text-txtmuted hidden sm:inline">Geser chart ← → untuk analisis</span>
           </div>
+
+          <!-- Strip event RNG khusus memecoin -->
+          <div id="meme-rng-strip" class="hidden items-center gap-2 rounded-lg border border-borderline bg-obsidian px-2.5 py-1.5 mb-2 text-[11px] font-mono"></div>
 
           <!-- High-DPI Candlestick + Volume + RSI Canvas -->
           <div id="chart-container" class="relative w-full h-[330px] sm:h-[385px] bg-obsidian border border-borderline rounded-xl overflow-hidden cursor-grab select-none">
@@ -1098,7 +1102,7 @@
       </div>
     </div>
     <div class="bg-surface border border-borderline rounded-2xl p-4 text-[11px] text-txtsecondary leading-relaxed">
-      <strong class="text-gold">Catatan kejujuran:</strong> untuk aset simulasi (US/IDX dan crypto saat fallback), panel membaca drift rumor yang memang aktif di engine sehingga arahnya benar-benar diketahui. Saat feed crypto live, tidak ada drift internal &mdash; angka di sini hanya EMA/RSI/ATR, bukan jaminan arah.
+      <strong class="text-gold">Catatan kejujuran:</strong> untuk aset simulasi (US/IDX, memecoin, dan crypto saat fallback), panel membaca drift rumor/RNG yang memang aktif di engine sehingga arahnya benar-benar diketahui. Saat feed crypto live, tidak ada drift internal &mdash; angka di sini hanya EMA/RSI/ATR, bukan jaminan arah.
     </div>
 
   </section>
@@ -1246,6 +1250,9 @@
       { id: 'BTCUSDT', ticker: 'BTC/USDT', name: 'Bitcoin Spot/Perp', category: 'CRYPTO', tag: 'CRYPTO', source: 'LIVE_CRYPTO', sourceLabel: 'BYBIT WS', symbol: 'BTCUSDT', currency: 'USD', decimals: 2, seedPrice: 92450.00, volatility: 0.0018 },
       { id: 'ETHUSDT', ticker: 'ETH/USDT', name: 'Ethereum Spot/Perp', category: 'CRYPTO', tag: 'CRYPTO', source: 'LIVE_CRYPTO', sourceLabel: 'BYBIT WS', symbol: 'ETHUSDT', currency: 'USD', decimals: 2, seedPrice: 3180.50, volatility: 0.0022 },
       { id: 'SOLUSDT', ticker: 'SOL/USDT', name: 'Solana Spot/Perp', category: 'CRYPTO', tag: 'CRYPTO', source: 'LIVE_CRYPTO', sourceLabel: 'BYBIT WS', symbol: 'SOLUSDT', currency: 'USD', decimals: 2, seedPrice: 214.80, volatility: 0.0029 },
+      { id: 'DOGEUSDT', ticker: 'DOGE/USDT', name: 'Dogecoin (Meme)', category: 'MEME', tag: 'MEME', source: 'MEME_RNG', sourceLabel: 'RNG 24/7', symbol: 'DOGEUSDT', currency: 'USD', decimals: 4, seedPrice: 0.3821, volatility: 0.014 },
+      { id: 'PEPEUSDT', ticker: 'PEPE/USDT', name: 'Pepe (Meme)', category: 'MEME', tag: 'MEME', source: 'MEME_RNG', sourceLabel: 'RNG 24/7', symbol: 'PEPEUSDT', currency: 'USD', decimals: 6, seedPrice: 0.0000124, volatility: 0.02 },
+      { id: 'WIFUSDT', ticker: 'WIF/USDT', name: 'dogwifhat (Meme)', category: 'MEME', tag: 'MEME', source: 'MEME_RNG', sourceLabel: 'RNG 24/7', symbol: 'WIFUSDT', currency: 'USD', decimals: 3, seedPrice: 2.084, volatility: 0.016 },
       { id: 'NVDA', ticker: 'NVDA', name: 'NVIDIA Corporation', category: 'US_STOCK', tag: 'US', source: 'ALGO_24_7', sourceLabel: 'US ALGO 24/7', currency: 'USD', decimals: 2, seedPrice: 138.40, volatility: 0.0024 },
       { id: 'TSLA', ticker: 'TSLA', name: 'Tesla Inc.', category: 'US_STOCK', tag: 'US', source: 'ALGO_24_7', sourceLabel: 'US ALGO 24/7', currency: 'USD', decimals: 2, seedPrice: 342.10, volatility: 0.0028 },
       { id: 'AAPL', ticker: 'AAPL', name: 'Apple Inc.', category: 'US_STOCK', tag: 'US', source: 'ALGO_24_7', sourceLabel: 'US ALGO 24/7', currency: 'USD', decimals: 2, seedPrice: 229.60, volatility: 0.0014 },
@@ -1337,6 +1344,7 @@
       catalysts: {},
       orderBook: { asks: [], bids: [] },
       recentTrades: [],
+      memeRng: {},
       rivals: RIVAL_TRADERS.map(r => ({ ...r, wealth: r.baseWealth })),
     };
 
@@ -2321,6 +2329,7 @@
         updateLivePriceBanner();
         updateTicketLabels();
         rebuildOrderBookAndTrades(assetId, newPrice);
+        updateMemeRngStrip();
         renderChart();
       }
     }
@@ -2333,6 +2342,8 @@
 
         const pObj = market.prices[cfg.id];
         if (!pObj) return;
+
+        rollMemeRng(cfg, now);
 
         let drift = 0;
         const cat = market.catalysts[cfg.id];
@@ -2364,6 +2375,88 @@
         const activeCat = Object.values(market.catalysts).find(c => now < c.expiresAt);
         if (!activeCat) banner.classList.add('hidden');
       }
+    }
+
+    // =========================================================================
+    // 6b. MEMECOIN RNG ENGINE (event moon/rug acak + candle spike sendiri)
+    // =========================================================================
+    function rollMemeRng(cfg, now) {
+      if (cfg.source !== 'MEME_RNG') return;
+
+      const running = market.memeRng[cfg.id];
+      if (running && now < running.expiresAt) return;
+      if (Math.random() > 0.012) return;
+
+      const extreme = Math.random() < 0.2;
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      const drift = dir * (extreme ? 0.65 + Math.random() * 0.3 : 0.25 + Math.random() * 0.25);
+      const durationSec = 4 + Math.floor(Math.random() * 5);
+      const durationMs = durationSec * 1000;
+
+      market.catalysts[cfg.id] = { drift, expiresAt: now + durationMs, meme: true };
+      market.memeRng[cfg.id] = {
+        dir,
+        expiresAt: now + durationMs,
+        durationMs,
+        extreme,
+        peakPct: Math.abs(drift) * durationSec * cfg.volatility * 1.9 * 100,
+      };
+
+      // Candle baru tepat saat event mulai, supaya spike terlihat sebagai satu lilin.
+      const list = market.candles[cfg.id];
+      const price = market.prices[cfg.id]?.last;
+      if (list && list.length && Number.isFinite(price)) {
+        list.push({
+          time: Math.floor(now / 1000),
+          open: price,
+          high: price,
+          low: price,
+          close: price,
+          volume: 90 + Math.random() * 160,
+        });
+        if (list.length > 500) list.shift();
+      }
+    }
+
+    function updateMemeRngStrip() {
+      const el = document.getElementById('meme-rng-strip');
+      if (!el) return;
+
+      const cfg = getAssetConfig(market.activeAsset);
+      if (cfg.source !== 'MEME_RNG') {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+        return;
+      }
+
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+
+      const ev = market.memeRng[cfg.id];
+      const now = Date.now();
+      if (ev && now < ev.expiresAt) {
+        const left = Math.ceil((ev.expiresAt - now) / 1000);
+        const pct = Math.max(0, Math.min(100, ((ev.expiresAt - now) / ev.durationMs) * 100));
+        const up = ev.dir > 0;
+        el.className = `flex items-center gap-2 rounded-lg border px-2.5 py-1.5 mb-2 text-[11px] font-mono tabular-nums ${
+          up ? 'bg-bulltint border-bullborder text-bull' : 'bg-beartint border-bearborder text-bear'
+        }`;
+        el.innerHTML = `
+          <span class="font-extrabold whitespace-nowrap">${up ? 'MOON' : 'RUG'} ${up ? '+' : '-'}${ev.peakPct.toFixed(1)}%</span>
+          <span class="text-txtsecondary whitespace-nowrap">${left}s</span>
+          <span class="flex-1 h-1.5 rounded-full bg-obsidian overflow-hidden">
+            <span class="block h-full ${up ? 'bg-bull' : 'bg-bear'}" style="width:${pct}%"></span>
+          </span>
+        `;
+        return;
+      }
+
+      el.className = 'flex items-center gap-2 rounded-lg border border-borderline bg-obsidian px-2.5 py-1.5 mb-2 text-[11px] font-mono text-txtmuted';
+      el.innerHTML = `
+        <span class="font-bold text-txtsecondary whitespace-nowrap">RNG MEME</span>
+        <span class="truncate">standby, spike acak tiap detik</span>
+        <span class="ml-auto font-bold text-gold whitespace-nowrap">HIGH RISK</span>
+      `;
     }
 
     function triggerRandomRumor() {
@@ -3382,6 +3475,8 @@
     // =========================================================================
     function renderWatchlist() {
       const container = document.getElementById('watchlist-container');
+      const countEl = document.getElementById('watchlist-count');
+      if (countEl) countEl.textContent = `${ASSETS.length} ASET`;
       if (!container) return;
 
       const filtered = ASSETS.filter(a => market.activeCategory === 'ALL' || a.category === market.activeCategory);
@@ -3392,6 +3487,7 @@
         const badgeColor =
           cfg.category === 'CRYPTO' ? 'text-gold bg-goldtint' :
           cfg.category === 'US_STOCK' ? 'text-ema9 bg-elevated' :
+          cfg.category === 'MEME' ? 'text-bear bg-beartint' :
           'text-bull bg-bulltint';
 
         return `
@@ -3677,6 +3773,7 @@
       await loadAssetCandles(assetId);
       const last = market.prices[assetId]?.last || getAssetConfig(assetId).seedPrice;
       rebuildOrderBookAndTrades(assetId, last);
+      updateMemeRngStrip();
       renderWatchlist();
       updateChartHeaderStats();
       updateLivePriceBanner();
@@ -4217,7 +4314,8 @@
 
       const cat = market.catalysts[assetId];
       const catActive = Boolean(cat && Date.now() < cat.expiresAt);
-      const biasPct = catActive ? cat.drift * 100 : 0;
+      const biasMovePct = catActive ? Math.abs(cat.drift) * cfg.volatility * 1.9 * 100 : 0;
+      const biasPct = catActive ? Math.sign(cat.drift) * biasMovePct : 0;
       const catLeft = catActive ? Math.max(0, Math.ceil((cat.expiresAt - Date.now()) / 1000)) : 0;
 
       const trendScore = Math.max(-30, Math.min(30, emaSpread * 80));
@@ -4228,7 +4326,7 @@
       // Saat rumor aktif, arah mengikuti drift engine yang memang diketahui sistem;
       // teknikal hanya menjadi penyeimbang kecil. Tanpa rumor, murni heuristik teknikal.
       const rawScore = catActive
-        ? Math.sign(cat.drift) * Math.min(65, 30 + Math.abs(cat.drift) * 12000) + technicalScore * 0.25
+        ? Math.sign(cat.drift) * Math.min(65, 25 + biasMovePct * 40) + technicalScore * 0.25
         : technicalScore;
       const score = Math.round(Math.max(-100, Math.min(100, rawScore)));
 
@@ -4265,6 +4363,7 @@
         atrPct,
         biasPct,
         catActive,
+        catMeme: Boolean(cat && cat.meme),
         catLeft,
         tp,
         sl,
@@ -4301,9 +4400,12 @@
 
       setText('admin-signal-score', `${sig.score > 0 ? '+' : ''}${sig.score}`);
       setText('admin-atr', `${sig.atrPct.toFixed(2)}%`);
+      const biasKind = sig.catMeme
+        ? (sig.biasPct > 0 ? 'RNG MOON' : 'RNG RUG')
+        : (sig.biasPct > 0 ? 'RUMOR BULLISH' : 'RUMOR BEARISH');
       setText('admin-bias-source', sig.catActive
-        ? `RUMOR AKTIF ${sig.catLeft}s (${sig.biasPct > 0 ? '+' : ''}${sig.biasPct.toFixed(3)}%/tick)`
-        : (sig.live ? 'LIVE: tidak ada drift internal' : 'Tidak ada rumor aktif'));
+        ? `${biasKind} ${sig.catLeft}s (${sig.biasPct > 0 ? '+' : ''}${Math.abs(sig.biasPct) < 0.01 ? sig.biasPct.toFixed(4) : sig.biasPct.toFixed(2)}%/tick)`
+        : (sig.live ? 'LIVE: tidak ada drift internal' : 'Tidak ada event aktif'));
       setText('admin-momentum', `${sig.momPct >= 0 ? '+' : ''}${sig.momPct.toFixed(2)}%`);
       setText('admin-rsi', `${sig.rsiVal.toFixed(1)} (${sig.rsiVal >= 70 ? 'OB' : sig.rsiVal <= 30 ? 'OS' : 'NEUTRAL'})`);
       setText('admin-entry', formatPrice(active, sig.price));
