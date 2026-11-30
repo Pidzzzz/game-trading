@@ -1,0 +1,23 @@
+# Rahasia & konfigurasi lokal — jangan pernah di-commit
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+credentials.json
+
+# Tooling / OS
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Artefak kerja
+Temp/
+*.zip
+screenshots/
